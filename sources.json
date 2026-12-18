@@ -1,0 +1,24 @@
+{
+  "perSection": 5,
+  "daily": { "page": "https://www.subaasna.com/daily-gospel-subaranchiya/" },
+  "sections": {
+    "sl": [
+      { "name": "Newswire", "feed": "https://www.newswire.lk/feed/" },
+      { "name": "Ada Derana", "feed": "https://www.adaderana.lk/rss.php" }
+    ],
+    "world": [
+      { "name": "BBC News", "feed": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+      { "name": "Al Jazeera", "feed": "https://www.aljazeera.com/xml/rss/all.xml" },
+      { "name": "The Guardian", "feed": "https://www.theguardian.com/world/rss" }
+    ],
+    "tech": [
+      { "name": "The Verge", "feed": "https://www.theverge.com/rss/index.xml" },
+      { "name": "Ars Technica", "feed": "https://feeds.arstechnica.com/arstechnica/index" },
+      { "name": "TechCrunch", "feed": "https://techcrunch.com/feed/" },
+      { "name": "MIT Technology Review", "feed": "https://www.technologyreview.com/feed/" }
+    ],
+    "cricket": [
+      { "name": "ESPNcricinfo", "feed": "https://www.cricinfo.com/rss/content/story/feeds/0.xml" }
+    ]
+  }
+}
