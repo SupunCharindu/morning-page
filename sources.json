@@ -3,8 +3,7 @@
   "daily": { "page": "https://www.subaasna.com/daily-gospel-subaranchiya/" },
   "sections": {
     "sl": [
-      { "name": "Newswire", "feed": "https://www.newswire.lk/feed/" },
-      { "name": "Ada Derana", "feed": "https://www.adaderana.lk/rss.php" }
+      { "name": "Newswire", "feed": "https://www.newswire.lk/feed/" }
     ],
     "world": [
       { "name": "BBC News", "feed": "https://feeds.bbci.co.uk/news/world/rss.xml" },
