@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self' https://api.open-meteo.com; base-uri 'none'; form-action 'none'">
 <title>Morning page</title>
 <script>
 (function () {
@@ -244,6 +245,9 @@ try {
   if (/[\u0D80-\u0DFF]/.test(si)) document.getElementById("date-si").textContent = si;
 } catch (e) {}
 
+// Only ordinary https addresses are allowed as links, whatever the data file says.
+const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : "";
+
 document.getElementById("suba").href = SUBA_URL;
 
 // Daily message: only the day's reference and links are shown, never the text of the passage.
@@ -252,8 +256,8 @@ function renderDaily(d) {
   const note = document.getElementById("daily-note");
   if (!d.ref) { document.getElementById("daily-ref").textContent = "අද දවසේ සුබ අස්න"; note.textContent = d.note || "No reading found yet."; return; }
   document.getElementById("daily-ref").textContent = d.ref;
-  if (d.subaUrl) document.getElementById("suba").href = d.subaUrl;
-  if (d.bibleUrl) { const b = document.getElementById("bible"); b.href = d.bibleUrl; b.hidden = false; }
+  if (safeUrl(d.subaUrl)) document.getElementById("suba").href = d.subaUrl;
+  if (safeUrl(d.bibleUrl)) { const b = document.getElementById("bible"); b.href = d.bibleUrl; b.hidden = false; }
   note.textContent = "Today's Gospel reading. Open it to read the words.";
 }
 
@@ -277,7 +281,7 @@ function renderHeadlines(id, data) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.textContent = String(it.title || "");
-    if (typeof it.url === "string" && it.url.startsWith("https://")) { a.href = it.url; a.target = "_blank"; a.rel = "noopener"; }
+    if (typeof it.url === "string" && it.url.startsWith("https://")) { a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
     const m = document.createElement("span");
     m.className = "meta";
     m.textContent = [it.source, it.when].filter(Boolean).join(" · ");
