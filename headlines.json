@@ -2,6 +2,24 @@
   "sl": {
     "items": [
       {
+        "title": "Police warn against obscene social media content amid semi-nude TikTok probe",
+        "url": "https://www.newswire.lk/2026/12/18/police-warn-against-obscene-social-media-content-amid-semi-nude-tiktok-probe/",
+        "source": "Newswire",
+        "when": "18 Dec, 10:39"
+      },
+      {
+        "title": "Atmospheric disturbance located southeast of Sri Lanka : Weather update",
+        "url": "https://www.newswire.lk/2026/12/18/atmospheric-disturbance-located-southeast-of-sri-lanka-weather-update/",
+        "source": "Newswire",
+        "when": "18 Dec, 10:37"
+      },
+      {
+        "title": "Three-day ‘Rupavahini Food Fiesta’ opens at Arcade Colombo",
+        "url": "https://www.newswire.lk/2026/12/18/three-day-rupavahini-food-fiesta-opens-at-arcade-colombo/",
+        "source": "Newswire",
+        "when": "18 Dec, 10:32"
+      },
+      {
         "title": "Beans up 100%, carrots 166%, cabbage 300%: Sajith raises concerns",
         "url": "https://www.newswire.lk/2026/12/18/beans-up-100-carrots-166-cabbage-300-sajith-raises-concerns/",
         "source": "Newswire",
@@ -12,31 +30,25 @@
         "url": "https://www.newswire.lk/2026/12/18/fishermen-rescued-from-drifting-dinghy-off-nilaveli-beach/",
         "source": "Newswire",
         "when": "18 Dec, 10:07"
-      },
-      {
-        "title": "US Congress approves Chinese vehicle ban until 2042",
-        "url": "https://www.newswire.lk/2026/12/18/us-congress-approves-chinese-vehicle-ban-until-2042/",
-        "source": "Newswire",
-        "when": "18 Dec, 10:02"
-      },
-      {
-        "title": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
-        "url": "https://adaderana.lk/news/253556",
-        "source": "Ada Derana",
-        "when": "18 Dec, 09:58"
-      },
-      {
-        "title": "‘Avengers: Doomsday’ crosses $100 million internationally on opening day",
-        "url": "https://adaderana.lk/news/253555",
-        "source": "Ada Derana",
-        "when": "18 Dec, 09:31"
       }
     ],
-    "updated": "2026-12-18T09:32:09.881Z",
-    "note": ""
+    "updated": "2026-12-18T09:52:19.302Z",
+    "note": "Could not load Ada Derana this time."
   },
   "world": {
     "items": [
+      {
+        "title": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
+        "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC News",
+        "when": "18 Dec, 10:47"
+      },
+      {
+        "title": "Burnham says he will ‘work closely’ with the king over Lords reform – UK politics live",
+        "url": "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
+        "source": "The Guardian",
+        "when": "18 Dec, 10:32"
+      },
       {
         "title": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
         "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
@@ -44,31 +56,19 @@
         "when": "18 Dec, 10:30"
       },
       {
-        "title": "Burnham says he will ‘work closely’ with the king over Lords reform – UK politics live",
-        "url": "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
-        "source": "The Guardian",
-        "when": "18 Dec, 10:18"
+        "title": "Israel arrests 11 as right-wing pro-Netanyahu protests turn violent",
+        "url": "https://www.aljazeera.com/news/2026/12/18/israel-arrests-11-as-right-wing-protests-turn-violent?traffic_source=rss",
+        "source": "Al Jazeera",
+        "when": "18 Dec, 10:12"
       },
       {
         "title": "Retail sales in Great Britain rise as Grand Theft Auto VI helps defy expected fall",
         "url": "https://www.theguardian.com/business/2026/dec/18/retail-sales-expected-rise-november-great-britain-grand-theft-auto-vi",
         "source": "The Guardian",
         "when": "18 Dec, 10:10"
-      },
-      {
-        "title": "Philippines’ ousted VP Sara Duterte calls impeachment ‘no surprise’",
-        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/philippines-ousted-vp-sara-duterte-calls-impeachment-no?traffic_source=rss",
-        "source": "Al Jazeera",
-        "when": "18 Dec, 09:59"
-      },
-      {
-        "title": "Japan hikes interest rates to highest level since 1995",
-        "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
-        "source": "Al Jazeera",
-        "when": "18 Dec, 09:44"
       }
     ],
-    "updated": "2026-12-18T09:32:09.725Z",
+    "updated": "2026-12-18T09:52:19.196Z",
     "note": ""
   },
   "tech": {
@@ -104,7 +104,7 @@
         "when": "17 Dec, 19:30"
       }
     ],
-    "updated": "2026-12-18T09:32:09.864Z",
+    "updated": "2026-12-18T09:52:19.315Z",
     "note": ""
   },
   "cricket": {
@@ -140,7 +140,7 @@
         "when": "18 Dec, 05:25"
       }
     ],
-    "updated": "2026-12-18T09:32:10.067Z",
+    "updated": "2026-12-18T09:52:19.739Z",
     "note": ""
   },
   "daily": {
