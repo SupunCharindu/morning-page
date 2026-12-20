@@ -73,20 +73,22 @@ await Promise.all(Object.entries(settings.sections).map(async ([id, sources]) =>
 }));
 
 // Daily message: Suba Asna's menu lists a Gospel reference for each date, with a page per day
-// (for example /dec18-2026/). We keep only the reference and links, never their text.
+// whose address is not always written the same way (/dec19-2026/, /20-dec-2026/).
+// We keep only the reference and links, never their text.
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const GOSPELS = { "මතෙව්": 40, "මාර්ක්": 41, "ලූක්": 42, "ජොහාන්": 43 }; // book numbers on wordproject.org
 
 async function readDaily() {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", day: "2-digit", month: "numeric", year: "numeric" })
     .formatToParts(new Date()).map((p) => [p.type, p.value]));
-  const slug = `${MONTHS[parts.month - 1]}${parts.day}-${parts.year}`;
+  const month = MONTHS[parts.month - 1], day = Number(parts.day);
+  const slug = `(?:${month}-?0?${day}|0?${day}-?${month})-${parts.year}`;
   const page = settings.daily.page;
   const response = await fetch(page, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "MorningPage/0.2" } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const html = await response.text();
   const link = html.match(new RegExp(`<a href="(https://www\\.subaasna\\.com/${slug}/)">([^<]+)</a>`));
-  if (!link) throw new Error(`no reading listed for ${slug}`);
+  if (!link) throw new Error(`no reading listed for ${day} ${month} ${parts.year}`);
   const text = clean(link[2]);
   const ref = text.match(/ශු\.\s*(\S+)\s*(\d+)\s*:\s*(\d+)\s*[–-]?\s*(\d+)?(.*)$/);
   if (!ref) throw new Error(`could not read the reference in "${text}"`);

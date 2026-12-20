@@ -32,17 +32,11 @@
         "when": "20 Dec, 07:39"
       }
     ],
-    "updated": "2026-12-20T07:49:13.746Z",
+    "updated": "2026-12-20T07:52:36.965Z",
     "note": ""
   },
   "world": {
     "items": [
-      {
-        "title": "Travis Head offered record $15m deal by PSL’s Multan Sultans – reports",
-        "url": "https://www.aljazeera.com/sports/2026/12/20/travis-head-record-15-million-deal-pakistan-super-league-psl-multan-sultans?traffic_source=rss",
-        "source": "Al Jazeera",
-        "when": "20 Dec, 08:43"
-      },
       {
         "title": "‘I find it bizarre’: rail passengers frustrated by delay repay inconsistencies",
         "url": "https://www.theguardian.com/uk-news/2026/dec/20/rail-passengers-delay-repay-inconsistencies",
@@ -62,13 +56,19 @@
         "when": "20 Dec, 07:59"
       },
       {
+        "title": "Africa is not poor, but much of its wealth goes uncounted",
+        "url": "https://www.aljazeera.com/opinions/2026/12/20/africa-is-not-poor-but-much-of-its-wealth-goes-uncounted?traffic_source=rss",
+        "source": "Al Jazeera",
+        "when": "20 Dec, 07:58"
+      },
+      {
         "title": "Dozens injured as Israel anti-government protests turn violent",
         "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
         "source": "BBC News",
         "when": "20 Dec, 06:48"
       }
     ],
-    "updated": "2026-12-20T07:49:12.405Z",
+    "updated": "2026-12-20T07:52:36.978Z",
     "note": ""
   },
   "tech": {
@@ -104,7 +104,7 @@
         "when": "18 Dec, 14:10"
       }
     ],
-    "updated": "2026-12-20T07:49:12.590Z",
+    "updated": "2026-12-20T07:52:37.147Z",
     "note": ""
   },
   "cricket": {
@@ -140,10 +140,13 @@
         "when": "20 Dec, 05:10"
       }
     ],
-    "updated": "2026-12-20T07:49:12.981Z",
+    "updated": "2026-12-20T07:52:37.239Z",
     "note": ""
   },
   "daily": {
-    "note": "Could not find today's reading this time."
+    "ref": "ශු. ලූක් 1 : 26 – 38",
+    "subaUrl": "https://www.subaasna.com/20-dec-2026/",
+    "bibleUrl": "https://www.wordproject.org/bibles/si/42/1.htm#26",
+    "date": "2026-12-20"
   }
 }
