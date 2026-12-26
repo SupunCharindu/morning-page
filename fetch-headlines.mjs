@@ -76,16 +76,12 @@ await Promise.all(Object.entries(settings.sections).map(async ([id, sources]) =>
 // whose address is not always written the same way (/dec19-2026/, /20-dec-2026/).
 // We keep only the reference and links, never their text.
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const GOSPELS = { "මතෙව්": 40, "මාර්ක්": 41, "ලූක්": 42, "ජොහාන්": 43 }; // book numbers on wordproject.org
 
 function warsawDate() {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", day: "2-digit", month: "numeric", year: "numeric" })
     .formatToParts(new Date()).map((p) => [p.type, p.value]));
   return parts;
 }
-
-const bibleLink = (book, chapter, verse) =>
-  GOSPELS[book] ? `https://www.wordproject.org/bibles/si/${GOSPELS[book]}/${chapter}.htm#${verse}` : "";
 
 async function readDaily() {
   const parts = warsawDate();
@@ -100,11 +96,9 @@ async function readDaily() {
   const text = clean(link[2]);
   const ref = text.match(/ශු\.\s*(\S+)\s*(\d+)\s*:\s*(\d+)\s*[–-]?\s*(\d+)?(.*)$/);
   if (!ref) throw new Error(`could not read the reference in "${text}"`);
-  const [, book, chapter, verse] = ref;
   return {
     ref: text.slice(text.indexOf("ශු.")),
     subaUrl: link[1],
-    bibleUrl: bibleLink(book, chapter, verse),
     date: `${parts.year}-${parts.month.padStart(2, "0")}-${parts.day}`
   };
 }
@@ -122,7 +116,7 @@ async function readDailyBackup() {
   const text = clean((await response.text()).replace(/<[^>]*>/g, ""));
   const match = text.match(/^(Matt|Mark|Luke|John)\w*\s+((\d+),(\d+)[\d,.\-–a-z]*)$/);
   if (!match) throw new Error(`could not read the backup reference in "${text.slice(0, 60)}"`);
-  const [, english, numbers, chapter, verse] = match;
+  const [, english, numbers] = match;
   const book = ENGLISH_GOSPELS[english];
   // "1,6-8.19-28." becomes "1 : 6 – 8, 19 – 28"
   const verses = numbers.replace(/\.$/, "").replace(/,/g, " : ").replace(/\./g, ", ").replace(/[-–]/g, " – ");
@@ -130,7 +124,6 @@ async function readDailyBackup() {
     ref: `ශු. ${book} ${verses}`,
     sourceName: "Evangelizo",
     sourceUrl: `${settings.daily.backupPage}/${year}-${mm}-${day}`,
-    bibleUrl: bibleLink(book, chapter, verse),
     date: `${year}-${mm}-${day}`
   };
 }

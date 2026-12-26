@@ -32,7 +32,7 @@
         "when": "26 Dec, 06:45"
       }
     ],
-    "updated": "2026-12-26T07:37:53.650Z",
+    "updated": "2026-12-26T07:47:13.934Z",
     "note": ""
   },
   "world": {
@@ -50,6 +50,12 @@
         "when": "26 Dec, 08:30"
       },
       {
+        "title": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+        "url": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+        "source": "The Guardian",
+        "when": "26 Dec, 08:27"
+      },
+      {
         "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
         "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-clash-with-security-forces-in-beirut-after-christmas?traffic_source=rss",
         "source": "Al Jazeera",
@@ -60,15 +66,9 @@
         "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
         "source": "The Guardian",
         "when": "26 Dec, 08:15"
-      },
-      {
-        "title": "Al Jazeera network banned from operating in Pakistan",
-        "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC News",
-        "when": "26 Dec, 08:05"
       }
     ],
-    "updated": "2026-12-26T07:37:53.702Z",
+    "updated": "2026-12-26T07:47:13.984Z",
     "note": ""
   },
   "tech": {
@@ -104,7 +104,7 @@
         "when": "25 Dec, 11:00"
       }
     ],
-    "updated": "2026-12-26T07:37:53.898Z",
+    "updated": "2026-12-26T07:47:14.165Z",
     "note": ""
   },
   "cricket": {
@@ -140,14 +140,13 @@
         "when": "25 Dec, 15:47"
       }
     ],
-    "updated": "2026-12-26T07:37:54.075Z",
+    "updated": "2026-12-26T07:47:14.377Z",
     "note": ""
   },
   "daily": {
     "ref": "ශු. මතෙව් 10 : 17 – 22",
     "sourceName": "Evangelizo",
     "sourceUrl": "https://dailygospel.org/AM/gospel/2026-12-26",
-    "bibleUrl": "https://www.wordproject.org/bibles/si/40/10.htm#17",
     "date": "2026-12-26"
   }
 }

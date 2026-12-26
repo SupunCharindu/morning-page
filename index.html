@@ -204,14 +204,14 @@ html[data-theme="dark"] .scribble-rule { background-image: url("data:image/svg+x
       <h2 id="h-daily">Daily message<span class="si">දිනපතා පණිවිඩය</span></h2>
       <p><span class="text" id="daily-ref">අද දවසේ සුබ අස්න…</span></p>
       <p class="note-small" id="daily-note">Today's Gospel reading. Open it to read the words.</p>
-      <a class="go" id="bible" href="#" hidden target="_blank" rel="noopener">Read the passage</a>
+      <a class="go" id="bible" href="https://www.supuwatha.org/qr/dailyreading.html" target="_blank" rel="noopener noreferrer">Read in Sinhala</a>
       <a class="go" id="suba" href="#" target="_blank" rel="noopener">Open Suba Asna</a>
     </section>
   </main>
 
   <footer>
     <p class="refresh-row"><button type="button" id="refresh" class="pill">↻ Refresh</button> <span id="checked" role="status" aria-live="polite"></span> <button type="button" id="theme" class="pill" aria-pressed="false"></button></p>
-    Version 0.4 · the daily reading and headlines come straight from their sources. Weather by Open-Meteo.
+    Version 0.4 · the daily reading and headlines come straight from their sources. Full Sinhala reading by Supuwatha. Weather by Open-Meteo.
   </footer>
 </div>
 
@@ -257,7 +257,6 @@ function renderDaily(d) {
   if (!d.ref) { document.getElementById("daily-ref").textContent = "අද දවසේ සුබ අස්න"; note.textContent = d.note || "No reading found yet."; return; }
   document.getElementById("daily-ref").textContent = d.ref;
   if (safeUrl(d.subaUrl)) document.getElementById("suba").href = d.subaUrl;
-  if (safeUrl(d.bibleUrl)) { const b = document.getElementById("bible"); b.href = d.bibleUrl; b.hidden = false; }
   note.textContent = "Today's Gospel reading. Open it to read the words.";
   // On days when Suba Asna cannot be reached, the reference and the button come from the backup.
   const suba = document.getElementById("suba");
