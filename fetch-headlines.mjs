@@ -103,41 +103,50 @@ async function readDaily() {
   };
 }
 
-// Backup for days when Suba Asna is down or has not posted: Evangelizo's reader gives the same
-// Catholic Gospel reference in English, for example "Luke 1,26-38." We keep only the reference.
+// Readings for the coming weeks, so the page can change to the new day by itself even when a
+// refresh is late or a site is down. Evangelizo's reader gives the Catholic Gospel reference in
+// English, for example "Luke 1,26-38." We keep only the reference.
+const DAYS_AHEAD = 21;
 const ENGLISH_GOSPELS = { Matt: "මතෙව්", Mark: "මාර්ක්", Luke: "ලූක්", John: "ජොහාන්" };
 
-async function readDailyBackup() {
-  const { year, month, day } = warsawDate();
-  const mm = month.padStart(2, "0");
-  const query = new URLSearchParams({ date: `${year}${mm}${day}`, type: "reading_st", lang: "AM", content: "GSP" });
+async function readReference(date) {
+  const query = new URLSearchParams({ date: date.replaceAll("-", ""), type: "reading_st", lang: "AM", content: "GSP" });
   const response = await fetch(`${settings.daily.backupFeed}?${query}`, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "MorningPage/0.4" } });
-  if (!response.ok) throw new Error(`backup HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const text = clean((await response.text()).replace(/<[^>]*>/g, ""));
-  const match = text.match(/^(Matt|Mark|Luke|John)\w*\s+((\d+),(\d+)[\d,.\-–a-z]*)$/);
-  if (!match) throw new Error(`could not read the backup reference in "${text.slice(0, 60)}"`);
-  const [, english, numbers] = match;
-  const book = ENGLISH_GOSPELS[english];
+  const match = text.match(/^(Matt|Mark|Luke|John)\w*\s+(\d+,\d+[\d,.\-–a-z]*)$/);
+  if (!match) throw new Error(`could not read "${text.slice(0, 60)}"`);
   // "1,6-8.19-28." becomes "1 : 6 – 8, 19 – 28"
-  const verses = numbers.replace(/\.$/, "").replace(/,/g, " : ").replace(/\./g, ", ").replace(/[-–]/g, " – ");
-  return {
-    ref: `ශු. ${book} ${verses}`,
-    sourceName: "Evangelizo",
-    sourceUrl: `${settings.daily.backupPage}/${year}-${mm}-${day}`,
-    date: `${year}-${mm}-${day}`
-  };
+  const verses = match[2].replace(/\.$/, "").replace(/,/g, " : ").replace(/\./g, ", ").replace(/[-–]/g, " – ");
+  return `ශු. ${ENGLISH_GOSPELS[match[1]]} ${verses}`;
 }
 
+async function readAhead() {
+  const { year, month, day } = warsawDate();
+  const start = Date.UTC(year, month - 1, day);
+  const known = previous.readings?.days ?? {};
+  const days = {};
+  let failures = 0;
+  for (let i = 0; i < DAYS_AHEAD; i++) {
+    const date = new Date(start + i * 864e5).toISOString().slice(0, 10);
+    // Days we already have are kept, so a normal morning asks for only one new day.
+    if (known[date]) { days[date] = known[date]; continue; }
+    if (failures >= 3) continue;
+    try { days[date] = await readReference(date); }
+    catch (error) { failures++; console.warn(`reading for ${date} failed (${error.message})`); }
+  }
+  return { sourceName: "Evangelizo", page: settings.daily.backupPage, days };
+}
+
+output.readings = await readAhead();
+console.log(`readings: ${Object.keys(output.readings.days).length} days ready`);
 try {
-  output.daily = await readDaily().catch((error) => {
-    console.warn(`daily: Suba Asna failed (${error.message}), trying the backup`);
-    return readDailyBackup();
-  });
-  console.log(`daily: ${output.daily.ref}`);
+  output.daily = await readDaily();
+  console.log(`daily from Suba Asna: ${output.daily.ref}`);
 } catch (error) {
-  console.warn(`daily failed (${error.message})`);
-  output.daily = { note: "Could not find today's reading this time." };
+  output.daily = null;
+  console.warn(`Suba Asna failed (${error.message}); the page will use the stored readings`);
 }
 
-const ordered = Object.fromEntries([...Object.keys(settings.sections), "daily"].map((id) => [id, output[id]]));
+const ordered = Object.fromEntries([...Object.keys(settings.sections), "daily", "readings"].map((id) => [id, output[id]]));
 await writeFile(here("headlines.json"), JSON.stringify(ordered, null, 2) + "\n");
