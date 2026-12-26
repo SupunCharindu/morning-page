@@ -259,6 +259,14 @@ function renderDaily(d) {
   if (safeUrl(d.subaUrl)) document.getElementById("suba").href = d.subaUrl;
   if (safeUrl(d.bibleUrl)) { const b = document.getElementById("bible"); b.href = d.bibleUrl; b.hidden = false; }
   note.textContent = "Today's Gospel reading. Open it to read the words.";
+  // On days when Suba Asna cannot be reached, the reference and the button come from the backup.
+  const suba = document.getElementById("suba");
+  const backup = d.sourceName && safeUrl(d.sourceUrl);
+  suba.textContent = "Open " + (backup ? d.sourceName : "Suba Asna");
+  if (backup) {
+    suba.href = d.sourceUrl;
+    note.textContent = "Today's Gospel reading, from " + d.sourceName + " because Suba Asna was not available.";
+  }
 }
 
 // Live headlines: fetch-headlines.mjs writes headlines.json, the page only reads it.

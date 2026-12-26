@@ -78,9 +78,17 @@ await Promise.all(Object.entries(settings.sections).map(async ([id, sources]) =>
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const GOSPELS = { "මතෙව්": 40, "මාර්ක්": 41, "ලූක්": 42, "ජොහාන්": 43 }; // book numbers on wordproject.org
 
-async function readDaily() {
+function warsawDate() {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", day: "2-digit", month: "numeric", year: "numeric" })
     .formatToParts(new Date()).map((p) => [p.type, p.value]));
+  return parts;
+}
+
+const bibleLink = (book, chapter, verse) =>
+  GOSPELS[book] ? `https://www.wordproject.org/bibles/si/${GOSPELS[book]}/${chapter}.htm#${verse}` : "";
+
+async function readDaily() {
+  const parts = warsawDate();
   const month = MONTHS[parts.month - 1], day = Number(parts.day);
   const slug = `(?:${month}-?0?${day}|0?${day}-?${month})-${parts.year}`;
   const page = settings.daily.page;
@@ -96,13 +104,42 @@ async function readDaily() {
   return {
     ref: text.slice(text.indexOf("ශු.")),
     subaUrl: link[1],
-    bibleUrl: GOSPELS[book] ? `https://www.wordproject.org/bibles/si/${GOSPELS[book]}/${chapter}.htm#${verse}` : "",
+    bibleUrl: bibleLink(book, chapter, verse),
     date: `${parts.year}-${parts.month.padStart(2, "0")}-${parts.day}`
   };
 }
 
+// Backup for days when Suba Asna is down or has not posted: Evangelizo's reader gives the same
+// Catholic Gospel reference in English, for example "Luke 1,26-38." We keep only the reference.
+const ENGLISH_GOSPELS = { Matt: "මතෙව්", Mark: "මාර්ක්", Luke: "ලූක්", John: "ජොහාන්" };
+
+async function readDailyBackup() {
+  const { year, month, day } = warsawDate();
+  const mm = month.padStart(2, "0");
+  const query = new URLSearchParams({ date: `${year}${mm}${day}`, type: "reading_st", lang: "AM", content: "GSP" });
+  const response = await fetch(`${settings.daily.backupFeed}?${query}`, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "MorningPage/0.4" } });
+  if (!response.ok) throw new Error(`backup HTTP ${response.status}`);
+  const text = clean((await response.text()).replace(/<[^>]*>/g, ""));
+  const match = text.match(/^(Matt|Mark|Luke|John)\w*\s+((\d+),(\d+)[\d,.\-–a-z]*)$/);
+  if (!match) throw new Error(`could not read the backup reference in "${text.slice(0, 60)}"`);
+  const [, english, numbers, chapter, verse] = match;
+  const book = ENGLISH_GOSPELS[english];
+  // "1,6-8.19-28." becomes "1 : 6 – 8, 19 – 28"
+  const verses = numbers.replace(/\.$/, "").replace(/,/g, " : ").replace(/\./g, ", ").replace(/[-–]/g, " – ");
+  return {
+    ref: `ශු. ${book} ${verses}`,
+    sourceName: "Evangelizo",
+    sourceUrl: `${settings.daily.backupPage}/${year}-${mm}-${day}`,
+    bibleUrl: bibleLink(book, chapter, verse),
+    date: `${year}-${mm}-${day}`
+  };
+}
+
 try {
-  output.daily = await readDaily();
+  output.daily = await readDaily().catch((error) => {
+    console.warn(`daily: Suba Asna failed (${error.message}), trying the backup`);
+    return readDailyBackup();
+  });
   console.log(`daily: ${output.daily.ref}`);
 } catch (error) {
   console.warn(`daily failed (${error.message})`);

@@ -1,6 +1,10 @@
 {
   "perSection": 5,
-  "daily": { "page": "https://www.subaasna.com/daily-gospel-subaranchiya/" },
+  "daily": {
+    "page": "https://www.subaasna.com/daily-gospel-subaranchiya/",
+    "backupFeed": "https://feed.evangelizo.org/v2/reader.php",
+    "backupPage": "https://dailygospel.org/AM/gospel"
+  },
   "sections": {
     "sl": [
       { "name": "Newswire", "feed": "https://www.newswire.lk/feed/" }
